@@ -41411,13 +41411,16 @@ function cA({ controlsRef: e, activeCameraModeRef: t, presentationState: n, sele
 		captureSection: (0, X.useCallback)(() => {
 			let e = o();
 			if (!e) return;
-			let r = {
+			let r = i.visibilityAssignments, s = {
 				pose: e,
 				cameraMode: t.current ?? "exterior",
 				presentation: n.snapshot,
-				visibilityAssignments: i.visibilityAssignments
+				visibilityAssignments: {
+					sectionHiddenGeometryIds: r?.hiddenGeometryIds ?? [],
+					isolatedGeometryIds: r?.isolatedGeometryIds ?? null
+				}
 			};
-			a?.onSectionCaptured?.(r);
+			a?.onSectionCaptured?.(s);
 		}, [
 			t,
 			o,
@@ -42925,7 +42928,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 				onClick: tt,
 				disabled: !je,
 				style: je ? kM : AM,
-				title: "Toggle visibility of the selected mesh(es). Hidden geometry is included in the next Section capture as visibilityAssignments.hiddenGeometryIds.",
+				title: "Toggle visibility of the selected mesh(es). Hidden geometry is included in the next Section capture as visibilityAssignments.sectionHiddenGeometryIds — the field name matches the input field the App pushes back on replay (capture-pass-through).",
 				children: "Hide / Show"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
