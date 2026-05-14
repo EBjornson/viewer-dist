@@ -38611,7 +38611,7 @@ function _D({ controlsRef: e, controlsRevision: t = 0, activeCameraMode: n, anim
 	]), null;
 }
 var vD, yD, bD, xD, SD, CD, wD, TD = o((() => {
-	vD = /* @__PURE__ */ u(f(), 1), fg(), my(), yT(), yD = .5, bD = 4, xD = .003, SD = 4, CD = bi.degToRad(60), wD = bi.degToRad(120);
+	vD = /* @__PURE__ */ u(f(), 1), fg(), my(), yT(), yD = .5, bD = 4, xD = .003, SD = 4, CD = bi.degToRad(60), wD = bi.degToRad(150);
 }));
 //#endregion
 //#region src/viewer/components/SlowOrbitController.jsx
@@ -39799,20 +39799,31 @@ function ok({ loadedObject: e }) {
 	]), null;
 }
 function sk({ visibilityAssignments: e, sunPosition: t, lightSourceMode: n, lightMarkers: r, loadedObject: i, animationTarget: a }) {
-	let o = __((e) => e.gl);
+	let o = __((e) => e.gl), s = (0, lk.useRef)(null), c = (0, lk.useRef)(null);
 	(0, lk.useEffect)(() => {
-		let e = requestAnimationFrame(() => {
-			o.shadowMap.autoUpdate = !1;
+		if (!i) return;
+		let e = JSON.stringify({
+			lsm: n,
+			lmp: r?.point?.map((e) => e?.id) ?? null,
+			lms: r?.spot?.map((e) => e?.id) ?? null,
+			lo: i?.uuid ?? null
 		});
-		return () => cancelAnimationFrame(e);
-	}, [o]);
-	let s = (0, lk.useRef)(a);
+		e !== s.current && (s.current = e, c.current && clearTimeout(c.current), c.current = setTimeout(() => {
+			c.current = null, o.shadowMap.autoUpdate = !1;
+		}, 100));
+	}, [
+		o,
+		i,
+		n,
+		r
+	]);
+	let l = (0, lk.useRef)(a);
 	(0, lk.useEffect)(() => {
-		s.current = a;
+		l.current = a;
 	}, [a]);
-	let c = (0, lk.useRef)(null), l = (0, lk.useRef)(!1);
+	let u = (0, lk.useRef)(null), d = (0, lk.useRef)(!1);
 	return (0, lk.useEffect)(() => {
-		let a = e || {}, u = JSON.stringify({
+		let a = e || {}, s = JSON.stringify({
 			h: a.hiddenGeometryIds ?? null,
 			sh: a.sectionHiddenGeometryIds ?? null,
 			i: a.isolatedGeometryIds ?? null,
@@ -39823,12 +39834,12 @@ function sk({ visibilityAssignments: e, sunPosition: t, lightSourceMode: n, ligh
 			lms: r?.spot?.map((e) => e?.id) ?? null,
 			lo: i?.uuid ?? null
 		});
-		if (u === c.current) return;
-		c.current = u, l.current = !0;
-		let d = setTimeout(() => {
-			s.current == null && l.current && (l.current = !1, o.shadowMap.needsUpdate = !0);
+		if (s === u.current) return;
+		u.current = s, d.current = !0;
+		let c = setTimeout(() => {
+			l.current == null && d.current && (d.current = !1, o.shadowMap.needsUpdate = !0);
 		}, 50);
-		return () => clearTimeout(d);
+		return () => clearTimeout(c);
 	}, [
 		o,
 		e,
@@ -39837,7 +39848,7 @@ function sk({ visibilityAssignments: e, sunPosition: t, lightSourceMode: n, ligh
 		r,
 		i
 	]), (0, lk.useEffect)(() => {
-		a == null && l.current && (l.current = !1, o.shadowMap.needsUpdate = !0);
+		a == null && d.current && (d.current = !1, o.shadowMap.needsUpdate = !0);
 	}, [a, o]), null;
 }
 function ck({ controlsRef: e, controlsRevision: t = 0, clearSelection: n, outlineTargets: r, showPerformanceControls: i = !1, showPathNav: a = !1, showFloorNavZones: o = !1, floorNavWallMargin: s = .35, pathNavDebugPath: c = null, showPerformanceHud: l = !1, onPerformanceSample: u, exposure: d, animationTarget: f, clearAnimationTarget: p, ambientIntensity: m, sunPosition: h, sunIntensity: g, environmentPath: _, hdrIntensity: v, backgroundIntensity: y, hdrRotation: b, onEnvironmentReady: x, terrainPreset: S, terrainIntensity: C = 1, onTerrainReady: w, showNorthArrow: T, northOffset: E, pointLightIntensity: D = 1, spotLightIntensity: O = 1, pointLightDistance: k = 5, pointLightDecay: A = 2, spotLightDecay: j = 2, pointLightColorTemperature: ee = 6500, emissiveIntensity: te = 1, lightSourceMode: M = "auto", lightMarkers: N = {
