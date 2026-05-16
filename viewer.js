@@ -40732,7 +40732,8 @@ var Hk = [
 ], Gk = [
 	"showSolarSitePanel",
 	"showNorthArrow",
-	"showSpaceMenu"
+	"showSpaceMenu",
+	"showSlowOrbitPanel"
 ];
 function Kk(e, t, n) {
 	if (e === t) return !0;
@@ -40778,7 +40779,8 @@ function qk(e) {
 		ui: {
 			showSolarSitePanel: e.showSolarSitePanel,
 			showNorthArrow: e.showNorthArrow,
-			showSpaceMenu: e.showSpaceMenu
+			showSpaceMenu: e.showSpaceMenu,
+			showSlowOrbitPanel: e.showSlowOrbitPanel
 		}
 	};
 }
@@ -40799,9 +40801,10 @@ function Jk(e, t = !1) {
 		northOffset: typeof r.northOffset == "number" ? r.northOffset : 0,
 		solarHour: typeof r.time?.hour == "number" ? r.time.hour : sw,
 		solarDayOfYear: typeof r.time?.dayOfYear == "number" ? r.time.dayOfYear : cw,
-		showSolarSitePanel: typeof n.ui?.showSolarSitePanel == "boolean" ? n.ui.showSolarSitePanel : !0,
-		showNorthArrow: typeof n.ui?.showNorthArrow == "boolean" ? n.ui.showNorthArrow : !0,
-		showSpaceMenu: typeof n.ui?.showSpaceMenu == "boolean" ? n.ui.showSpaceMenu : !0,
+		showSolarSitePanel: typeof n.ui?.showSolarSitePanel == "boolean" ? n.ui.showSolarSitePanel : !1,
+		showNorthArrow: typeof n.ui?.showNorthArrow == "boolean" ? n.ui.showNorthArrow : !1,
+		showSpaceMenu: typeof n.ui?.showSpaceMenu == "boolean" ? n.ui.showSpaceMenu : !1,
+		showSlowOrbitPanel: typeof n.ui?.showSlowOrbitPanel == "boolean" ? n.ui.showSlowOrbitPanel : !1,
 		pointLightIntensity: typeof n.pointLightIntensity == "number" ? n.pointLightIntensity : uw,
 		spotLightIntensity: typeof n.spotLightIntensity == "number" ? n.spotLightIntensity : dw,
 		pointLightDistance: typeof n.pointLightDistance == "number" ? n.pointLightDistance : fw,
@@ -40897,37 +40900,40 @@ function Yk({ viewerInput: e, hasLightMarkers: t = !1 }) {
 		showSpaceMenu: e
 	})), []), A = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		pointLightIntensity: e
+		showSlowOrbitPanel: e
 	})), []), j = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		spotLightIntensity: e
+		pointLightIntensity: e
 	})), []), ee = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		pointLightDistance: e
+		spotLightIntensity: e
 	})), []), te = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		pointLightDecay: e
+		pointLightDistance: e
 	})), []), M = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		spotLightDecay: e
+		pointLightDecay: e
 	})), []), N = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		pointLightColorTemperature: e
+		spotLightDecay: e
 	})), []), P = (0, X.useCallback)((e) => c((t) => ({
 		...t,
-		emissiveIntensity: e
+		pointLightColorTemperature: e
 	})), []), F = (0, X.useCallback)((e) => c((t) => ({
 		...t,
+		emissiveIntensity: e
+	})), []), ne = (0, X.useCallback)((e) => c((t) => ({
+		...t,
 		lightSourceMode: e
-	})), []), ne = (0, X.useCallback)((e) => {
+	})), []), re = (0, X.useCallback)((e) => {
 		c(Jk(e, t)), u(null);
-	}, [t]), re = (0, X.useCallback)(() => u(null), []), ie = (0, X.useMemo)(() => qk(s), [s]), ae = l?.hour ?? s.solarHour, I = l?.dayOfYear ?? s.solarDayOfYear;
+	}, [t]), ie = (0, X.useCallback)(() => u(null), []), ae = (0, X.useMemo)(() => qk(s), [s]), I = l?.hour ?? s.solarHour, L = l?.dayOfYear ?? s.solarDayOfYear;
 	return {
 		...s,
-		solarHour: ae,
-		solarDayOfYear: I,
-		solarDateValue: qC(I),
-		solarTimeValue: GC(ae),
+		solarHour: I,
+		solarDayOfYear: L,
+		solarDateValue: qC(L),
+		solarTimeValue: GC(I),
 		setExposure: d,
 		setHdrRotation: f,
 		setHdrIntensity: p,
@@ -40947,17 +40953,18 @@ function Yk({ viewerInput: e, hasLightMarkers: t = !1 }) {
 		setShowSolarSitePanel: D,
 		setShowNorthArrow: O,
 		setShowSpaceMenu: k,
-		applyPresentation: ne,
-		clearPreviewSolar: re,
-		setPointLightIntensity: A,
-		setSpotLightIntensity: j,
-		setPointLightDistance: ee,
-		setPointLightDecay: te,
-		setSpotLightDecay: M,
-		setPointLightColorTemperature: N,
-		setEmissiveIntensity: P,
-		setLightSourceMode: F,
-		snapshot: ie
+		setShowSlowOrbitPanel: A,
+		applyPresentation: re,
+		clearPreviewSolar: ie,
+		setPointLightIntensity: j,
+		setSpotLightIntensity: ee,
+		setPointLightDistance: te,
+		setPointLightDecay: M,
+		setSpotLightDecay: N,
+		setPointLightColorTemperature: P,
+		setEmissiveIntensity: F,
+		setLightSourceMode: ne,
+		snapshot: ae
 	};
 }
 //#endregion
@@ -42884,10 +42891,10 @@ function SM({ label: e, active: t, onClick: n, accentStyle: r }) {
 	});
 }
 function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavigateQuickviews: r = !1, activePresentationMode: i, onPresentationModeButtonClick: a, presentationState: o, captureState: s, selectionState: c, visibilityState: l, hasActiveSectionCapture: u, sectionCaptureEnabled: d = !0, hdriOptions: f, materialLibraryOptions: p, selectedMaterialLibraryId: m, setSelectedMaterialLibraryId: h, applyMaterialLibraryMaterial: g, terrainOptions: _, hasLightMarkers: v = !1 }) {
-	let { captureSection: y, clearSectionCapture: b, capturePresentationMode: x, clearPresentationModeCapture: S, captureOption: C, captureOptionMaterialOnly: w, clearOptionCapture: T, clearRecentMaterialChanges: E, captureMaterialDefaults: D, clearMaterialDefaults: O, optionCaptureDraft: k } = s, { exposure: A, setExposure: j, sunIntensity: ee, setSunIntensity: te, ambientIntensity: M, setAmbientIntensity: N, hdrIntensity: P, setHdrIntensity: F, hdrRotation: ne, setHdrRotation: re, backgroundIntensity: ie, setBackgroundIntensity: ae, northOffset: I, setNorthOffset: L, pointLightIntensity: oe, setPointLightIntensity: se, spotLightIntensity: ce, setSpotLightIntensity: le, pointLightDistance: ue, setPointLightDistance: de, pointLightDecay: fe, setPointLightDecay: pe, spotLightDecay: me, setSpotLightDecay: he, pointLightColorTemperature: ge, setPointLightColorTemperature: R, emissiveIntensity: _e, setEmissiveIntensity: ve, lightSourceMode: ye, setLightSourceMode: z, showSolarSitePanel: be, setShowSolarSitePanel: xe, showNorthArrow: Se, setShowNorthArrow: B, showSpaceMenu: Ce, setShowSpaceMenu: we, hdrFile: Te, setHdrFile: Ee, terrainPresetId: De, setTerrainPresetId: Oe, terrainIntensity: ke, setTerrainIntensity: Ae } = o, { selectedMesh: je, selectedColor: Me, selectedRoughness: Ne, selectedMetalness: Pe, selectedTextureScale: Fe, selectedNormalMapIntensity: Ie, selectedTextureRotation: Le, updateSelectedColor: Re, updateSelectedRoughness: ze, updateSelectedMetalness: Be, updateSelectedTextureScale: Ve, updateSelectedNormalMapIntensity: He, updateSelectedTextureRotation: Ue, resetSelectedMaterial: We, clearSelection: Ge, activeTargetMeshes: Ke, hierarchyItems: qe, hierarchyPathLabels: Je, isInspectingHierarchy: Ye, handleStepOutInspection: Xe, handleInspectHierarchyItem: Ze, selectAssembly: Qe, selectedAssembly: $e, selectedAssemblies: et } = c, tt = () => l.hideSelected(Ke), nt = () => l.isolateSelected(Ke), rt = Ke.length > 0 || l.hasManualIsolation, { showAll: it } = l, at = vM(k?.kind), [ot, st] = (0, wM.useState)("section"), ct = Math.round(I * 180 / Math.PI / 15) * 15, lt = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(bM, { children: "User Visibility" }), /* @__PURE__ */ (0, $.jsxs)("div", {
+	let { captureSection: y, clearSectionCapture: b, capturePresentationMode: x, clearPresentationModeCapture: S, captureOption: C, captureOptionMaterialOnly: w, clearOptionCapture: T, clearRecentMaterialChanges: E, captureMaterialDefaults: D, clearMaterialDefaults: O, optionCaptureDraft: k } = s, { exposure: A, setExposure: j, sunIntensity: ee, setSunIntensity: te, ambientIntensity: M, setAmbientIntensity: N, hdrIntensity: P, setHdrIntensity: F, hdrRotation: ne, setHdrRotation: re, backgroundIntensity: ie, setBackgroundIntensity: ae, northOffset: I, setNorthOffset: L, pointLightIntensity: oe, setPointLightIntensity: se, spotLightIntensity: ce, setSpotLightIntensity: le, pointLightDistance: ue, setPointLightDistance: de, pointLightDecay: fe, setPointLightDecay: pe, spotLightDecay: me, setSpotLightDecay: he, pointLightColorTemperature: ge, setPointLightColorTemperature: R, emissiveIntensity: _e, setEmissiveIntensity: ve, lightSourceMode: ye, setLightSourceMode: z, showSolarSitePanel: be, setShowSolarSitePanel: xe, showNorthArrow: Se, setShowNorthArrow: B, showSpaceMenu: Ce, setShowSpaceMenu: we, showSlowOrbitPanel: Te, setShowSlowOrbitPanel: Ee, hdrFile: De, setHdrFile: Oe, terrainPresetId: ke, setTerrainPresetId: Ae, terrainIntensity: je, setTerrainIntensity: Me } = o, { selectedMesh: Ne, selectedColor: Pe, selectedRoughness: Fe, selectedMetalness: Ie, selectedTextureScale: Le, selectedNormalMapIntensity: Re, selectedTextureRotation: ze, updateSelectedColor: Be, updateSelectedRoughness: Ve, updateSelectedMetalness: He, updateSelectedTextureScale: Ue, updateSelectedNormalMapIntensity: We, updateSelectedTextureRotation: Ge, resetSelectedMaterial: Ke, clearSelection: qe, activeTargetMeshes: Je, hierarchyItems: Ye, hierarchyPathLabels: Xe, isInspectingHierarchy: Ze, handleStepOutInspection: Qe, handleInspectHierarchyItem: $e, selectAssembly: et, selectedAssembly: tt, selectedAssemblies: nt } = c, rt = () => l.hideSelected(Je), it = () => l.isolateSelected(Je), at = Je.length > 0 || l.hasManualIsolation, { showAll: ot } = l, st = vM(k?.kind), [ct, lt] = (0, wM.useState)("section"), ut = Math.round(I * 180 / Math.PI / 15) * 15, dt = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(bM, { children: "User Visibility" }), /* @__PURE__ */ (0, $.jsxs)("div", {
 		style: {
 			display: "grid",
-			gridTemplateColumns: "1fr 1fr 1fr",
+			gridTemplateColumns: "1fr 1fr 1fr 1fr",
 			gap: 4
 		},
 		children: [
@@ -42900,7 +42907,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					...kM,
 					...zM
 				},
-				title: "ui.showSolarSitePanel — toggles the Solar / Site panel for users in non-admin mode. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. In Admin Mode the panel always renders; if hidden for users it shows a dashed orange outline.",
+				title: "ui.showSolarSitePanel — toggles the Solar / Site panel. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. Admin mode mirrors user mode: when off, the panel is hidden — preview the capture as users will see it.",
 				children: "Solar"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
@@ -42912,7 +42919,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					...kM,
 					...zM
 				},
-				title: "ui.showSpaceMenu — toggles the Rooms / SpaceMenu panel (right column) for users. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures.",
+				title: "ui.showSpaceMenu — toggles the Rooms / SpaceMenu panel (right column). Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. Admin mode mirrors user mode: when off, the panel is hidden.",
 				children: "Rooms"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
@@ -42924,11 +42931,23 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					...kM,
 					...zM
 				},
-				title: "ui.showNorthArrow — toggles the North Arrow overlay. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. Unlike the other flags, the arrow shows or hides as-is in both admin and user mode (no dashed orange outline).",
+				title: "ui.showNorthArrow — toggles the North Arrow overlay. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. Admin mode mirrors user mode: when off, the arrow is hidden.",
 				children: "North"
+			}),
+			/* @__PURE__ */ (0, $.jsx)("button", {
+				onClick: () => Ee(!Te),
+				style: Te ? {
+					...jM,
+					...zM
+				} : {
+					...kM,
+					...zM
+				},
+				title: "ui.showSlowOrbitPanel — toggles the Slow-Orbit player (play/pause + speed slider) that controls the exterior-orbit animation. Only renders when the active camera mode is exterior. Stored as part of the presentation snapshot, so it flows into both Section captures (embedded snapshot) and pMode captures. Admin mode mirrors user mode: when off, the player is hidden.",
+				children: "Orbit"
 			})
 		]
-	})] }), ut = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(bM, { children: "Geometry" }), /* @__PURE__ */ (0, $.jsxs)("div", {
+	})] }), ft = /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [/* @__PURE__ */ (0, $.jsx)(bM, { children: "Geometry" }), /* @__PURE__ */ (0, $.jsxs)("div", {
 		style: {
 			display: "grid",
 			gridTemplateColumns: "1fr 1fr",
@@ -42936,27 +42955,27 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 		},
 		children: [
 			/* @__PURE__ */ (0, $.jsx)("button", {
-				onClick: tt,
-				disabled: !je,
-				style: je ? kM : AM,
+				onClick: rt,
+				disabled: !Ne,
+				style: Ne ? kM : AM,
 				title: "Toggle visibility of the selected mesh(es). Hidden geometry is included in the next Section capture as visibilityAssignments.sectionHiddenGeometryIds — the field name matches the input field the App pushes back on replay (capture-pass-through).",
 				children: "Hide / Show"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
-				onClick: nt,
-				disabled: !rt,
-				style: rt ? kM : AM,
+				onClick: it,
+				disabled: !at,
+				style: at ? kM : AM,
 				title: "Isolate the selection (everything else hides) — or, if a manual isolation is already active and nothing is selected, restore prior visibility. Useful while authoring options to focus on the part you're editing.",
 				children: "Isolate / Restore"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
-				onClick: it,
+				onClick: ot,
 				style: kM,
 				title: "Show every mesh — clears all manual hide and isolate state. Does not affect any stored capture.",
 				children: "Show All"
 			}),
 			/* @__PURE__ */ (0, $.jsx)("button", {
-				onClick: Ge,
+				onClick: qe,
 				style: kM,
 				title: "Deselect the current mesh(es). The material editor below disables until something is reselected.",
 				children: "Clear Selection"
@@ -42990,25 +43009,25 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 				children: [
 					/* @__PURE__ */ (0, $.jsx)(SM, {
 						label: "Section",
-						active: ot === "section",
-						onClick: () => st("section"),
+						active: ct === "section",
+						onClick: () => lt("section"),
 						accentStyle: jM
 					}),
 					/* @__PURE__ */ (0, $.jsx)(SM, {
 						label: "Option",
-						active: ot === "option",
-						onClick: () => st("option"),
+						active: ct === "option",
+						onClick: () => lt("option"),
 						accentStyle: FM
 					}),
 					/* @__PURE__ */ (0, $.jsx)(SM, {
 						label: "pMode",
-						active: ot === "presentationMode",
-						onClick: () => st("presentationMode"),
+						active: ct === "presentationMode",
+						onClick: () => lt("presentationMode"),
 						accentStyle: IM
 					})
 				]
 			}),
-			ot === "section" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+			ct === "section" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					style: {
 						display: "grid",
@@ -43074,10 +43093,10 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 						}, e);
 					})
 				}),
-				lt,
-				ut
+				dt,
+				ft
 			] }),
-			ot === "presentationMode" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+			ct === "presentationMode" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					style: {
 						display: "grid",
@@ -43189,7 +43208,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 						}, e);
 					})
 				}),
-				lt,
+				dt,
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					style: {
 						display: "grid",
@@ -43262,12 +43281,12 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Terrain",
-							valueLabel: ke.toFixed(2),
+							valueLabel: je.toFixed(2),
 							min: "0",
 							max: "2",
 							step: "0.01",
-							value: ke,
-							onChange: Ae,
+							value: je,
+							onChange: Me,
 							title: "Terrain texture intensity multiplier. 1.0 = preset value as authored; 0 = black ground."
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
@@ -43348,7 +43367,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 							style: { gridColumn: "1 / -1" },
 							children: /* @__PURE__ */ (0, $.jsx)(xM, {
 								label: "North Offset",
-								valueLabel: `${ct}°`,
+								valueLabel: `${ut}°`,
 								min: -Math.PI,
 								max: Math.PI,
 								step: Math.PI / 12,
@@ -43367,8 +43386,8 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					children: "HDR Environment"
 				}),
 				/* @__PURE__ */ (0, $.jsx)("select", {
-					value: Te || "",
-					onChange: (e) => Ee(e.target.value),
+					value: De || "",
+					onChange: (e) => Oe(e.target.value),
 					disabled: f.length === 0,
 					style: {
 						...BM,
@@ -43388,8 +43407,8 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					children: "Terrain Preset"
 				}),
 				/* @__PURE__ */ (0, $.jsx)("select", {
-					value: De || "",
-					onChange: (e) => Oe(e.target.value),
+					value: ke || "",
+					onChange: (e) => Ae(e.target.value),
 					disabled: _.length === 0,
 					style: BM,
 					title: "Terrain preset (the ground plane the model sits on).",
@@ -43402,7 +43421,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					}, e.id))
 				})
 			] }),
-			ot === "option" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
+			ct === "option" && /* @__PURE__ */ (0, $.jsxs)($.Fragment, { children: [
 				/* @__PURE__ */ (0, $.jsxs)("div", {
 					style: {
 						display: "grid",
@@ -43413,7 +43432,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					children: [/* @__PURE__ */ (0, $.jsx)("button", {
 						onClick: C,
 						disabled: !k?.hasAny,
-						style: at,
+						style: st,
 						title: "Capture geometry membership + material assignments for the active option. Fires onOptionCaptured (identity-free — App routes to active section + active option).",
 						children: "Option Capture"
 					}), /* @__PURE__ */ (0, $.jsx)("button", {
@@ -43460,14 +43479,14 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 							title: "Clear the stored model-level material defaults. Fires onMaterialDefaultsCleared. Always enabled — App-side store may hold defaults the Viewer doesn't know about.",
 							children: "Clear Material Defaults"
 						}),
-						ut,
+						ft,
 						/* @__PURE__ */ (0, $.jsxs)(yM, {
 							label: "Assembly Inspector",
-							children: [Ye && /* @__PURE__ */ (0, $.jsxs)("div", {
+							children: [Ze && /* @__PURE__ */ (0, $.jsxs)("div", {
 								style: { marginBottom: 4 },
 								children: [/* @__PURE__ */ (0, $.jsx)("button", {
 									type: "button",
-									onClick: Xe,
+									onClick: Qe,
 									style: kM,
 									children: "Back (Esc)"
 								}), /* @__PURE__ */ (0, $.jsx)("div", {
@@ -43477,7 +43496,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 										lineHeight: 1.35,
 										marginTop: 3
 									},
-									children: Je?.join(" / ")
+									children: Xe?.join(" / ")
 								})]
 							}), /* @__PURE__ */ (0, $.jsx)("div", {
 								style: {
@@ -43486,10 +43505,10 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 									border: "1px solid rgba(255,255,255,0.12)",
 									borderRadius: 8
 								},
-								children: qe?.length ? qe.map((e) => /* @__PURE__ */ (0, $.jsxs)("button", {
+								children: Ye?.length ? Ye.map((e) => /* @__PURE__ */ (0, $.jsxs)("button", {
 									type: "button",
-									onClick: (t) => Qe?.(e, t.shiftKey),
-									onDoubleClick: () => Ze?.(e),
+									onClick: (t) => et?.(e, t.shiftKey),
+									onDoubleClick: () => $e?.(e),
 									style: {
 										display: "block",
 										width: "100%",
@@ -43497,7 +43516,7 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 										padding: "5px 8px",
 										border: "none",
 										borderBottom: "1px solid rgba(255,255,255,0.08)",
-										background: et?.some((t) => t.id === e.id) || $e?.id === e.id || e.meshes.some((e) => e.uuid === je?.uuid) ? "rgba(255,255,255,0.18)" : "transparent",
+										background: nt?.some((t) => t.id === e.id) || tt?.id === e.id || e.meshes.some((e) => e.uuid === Ne?.uuid) ? "rgba(255,255,255,0.18)" : "transparent",
 										color: "white",
 										cursor: "pointer"
 									},
@@ -43557,8 +43576,8 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 						}),
 						/* @__PURE__ */ (0, $.jsx)("button", {
 							onClick: g,
-							disabled: !je || !m,
-							style: je && m ? kM : AM,
+							disabled: !Ne || !m,
+							style: Ne && m ? kM : AM,
 							title: "Apply the selected library material (textures + PBR values) to the selected mesh(es). Becomes part of the pending material edits — capture as Option, Material Only, or Material Defaults to persist.",
 							children: "Apply Library Material"
 						})
@@ -43570,13 +43589,13 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 				}),
 				/* @__PURE__ */ (0, $.jsx)("div", {
 					style: {
-						opacity: je ? 1 : .45,
-						pointerEvents: je ? "auto" : "none",
+						opacity: Ne ? 1 : .45,
+						pointerEvents: Ne ? "auto" : "none",
 						marginBottom: 8
 					},
 					children: /* @__PURE__ */ (0, $.jsx)(mM, {
-						color: Me,
-						onChange: (e) => Re(e.hex),
+						color: Pe,
+						onChange: (e) => Be(e.hex),
 						presetColors: TM,
 						style: {
 							width: "100%",
@@ -43595,60 +43614,60 @@ function CM({ top: e = 20, activeQuickviewMode: t, onQuickviewClick: n, canNavig
 					children: [
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Roughness",
-							valueLabel: Ne.toFixed(2),
+							valueLabel: Fe.toFixed(2),
 							min: "0",
 							max: "1",
 							step: "0.01",
-							value: Ne,
-							onChange: ze,
-							disabled: !je
+							value: Fe,
+							onChange: Ve,
+							disabled: !Ne
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Metalness",
-							valueLabel: Pe.toFixed(2),
+							valueLabel: Ie.toFixed(2),
 							min: "0",
 							max: "1",
 							step: "0.01",
-							value: Pe,
-							onChange: Be,
-							disabled: !je
+							value: Ie,
+							onChange: He,
+							disabled: !Ne
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Tex Scale",
-							valueLabel: Fe.toFixed(2),
+							valueLabel: Le.toFixed(2),
 							min: "0.1",
 							max: "4",
 							step: "0.05",
-							value: Fe,
-							onChange: Ve,
-							disabled: !je
+							value: Le,
+							onChange: Ue,
+							disabled: !Ne
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Rotation",
-							valueLabel: `${Math.round(Le)}°`,
+							valueLabel: `${Math.round(ze)}°`,
 							min: "0",
 							max: "90",
 							step: "1",
-							value: Le,
-							onChange: Ue,
-							disabled: !je
+							value: ze,
+							onChange: Ge,
+							disabled: !Ne
 						}),
 						/* @__PURE__ */ (0, $.jsx)(xM, {
 							label: "Normal Map",
-							valueLabel: Ie.toFixed(2),
+							valueLabel: Re.toFixed(2),
 							min: "0",
 							max: "3",
 							step: "0.01",
-							value: Ie,
-							onChange: He,
-							disabled: !je
+							value: Re,
+							onChange: We,
+							disabled: !Ne
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, $.jsx)("button", {
-					onClick: We,
-					disabled: !je,
-					style: je ? kM : AM,
+					onClick: Ke,
+					disabled: !Ne,
+					style: Ne ? kM : AM,
 					title: "Reset the selected mesh's material to its baked baseline (clears texture maps and overrides). Use this BEFORE picking a flat color to replace an existing texture.",
 					children: "Reset Selected Part"
 				})
@@ -43989,11 +44008,7 @@ function GM({ input: e, output: t }) {
 		Ae,
 		Ne,
 		Pe
-	]), it = r || R.showSpaceMenu, at = r || R.showSolarSitePanel, ot = {
-		outline: "1.5px dashed rgba(255,140,0,0.8)",
-		outlineOffset: 3,
-		borderRadius: 6
-	};
+	]), it = R.showSpaceMenu, at = R.showSolarSitePanel, ot = R.showSlowOrbitPanel;
 	return /* @__PURE__ */ (0, Z.jsxs)("div", {
 		ref: m,
 		style: {
@@ -44039,28 +44054,22 @@ function GM({ input: e, output: t }) {
 					pointerEvents: "none"
 				},
 				children: [
-					at ? /* @__PURE__ */ (0, Z.jsx)("div", {
-						style: r && !R.showSolarSitePanel ? ot : void 0,
-						children: /* @__PURE__ */ (0, Z.jsx)(CA, {
-							dateValue: R.solarDateValue,
-							setDateValue: R.setSolarDateValue,
-							timeValue: R.solarTimeValue,
-							setTimeValue: R.setSolarTimeValue
-						})
+					at ? /* @__PURE__ */ (0, Z.jsx)(CA, {
+						dateValue: R.solarDateValue,
+						setDateValue: R.setSolarDateValue,
+						timeValue: R.solarTimeValue,
+						setTimeValue: R.setSolarTimeValue
 					}) : null,
-					_ === "exterior" ? /* @__PURE__ */ (0, Z.jsx)(EA, {
+					_ === "exterior" && ot ? /* @__PURE__ */ (0, Z.jsx)(EA, {
 						isPlaying: Ye.isPlaying,
 						onTogglePlay: Ye.toggleIsPlaying,
 						speed: Ye.speed,
 						onSpeedChange: Ye.setSpeed
 					}) : null,
-					it && /* @__PURE__ */ (0, Z.jsx)("div", {
-						style: r && !R.showSpaceMenu ? ot : void 0,
-						children: /* @__PURE__ */ (0, Z.jsx)(AA, {
-							spaces: Re.spaces,
-							onNavigateToLocation: qe
-						})
-					}),
+					it ? /* @__PURE__ */ (0, Z.jsx)(AA, {
+						spaces: Re.spaces,
+						onNavigateToLocation: qe
+					}) : null,
 					r ? /* @__PURE__ */ (0, Z.jsx)(GS, {
 						showFloorNavZones: s,
 						onToggleFloorNavZones: () => c((e) => !e),
@@ -44135,7 +44144,7 @@ function GM({ input: e, output: t }) {
 					pointerEvents: "none"
 				},
 				children: /* @__PURE__ */ (0, Z.jsx)("img", {
-					src: "/Vew Logo.png",
+					src: `${QC}/branding/vew-logo.png`,
 					alt: "Vew",
 					style: {
 						height: 36,
